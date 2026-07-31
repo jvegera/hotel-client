@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package room.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.room.v1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service RoomCategoryService {
+  rpc CreateRoomCategory(CreateRoomCategoryRequest) returns (RoomCategory);
+  rpc GetRoomCategory(GetRoomCategoryRequest)       returns (RoomCategory);
+  rpc ListRoomCategories(ListRoomCategoriesRequest) returns (ListRoomCategoriesResponse);
+  rpc UpdateRoomCategory(UpdateRoomCategoryRequest) returns (RoomCategory);
+  rpc DeleteRoomCategory(DeleteRoomCategoryRequest) returns (google.protobuf.Empty);
+}
+
+message RoomCategory {
+  int64                     id         = 1;
+  string                    name       = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp updated_at = 4;
+}
+
+message CreateRoomCategoryRequest {
+  string name = 1;
+}
+
+message GetRoomCategoryRequest {
+  int64 id = 1;
+}
+
+message ListRoomCategoriesRequest {}
+
+message ListRoomCategoriesResponse {
+  repeated RoomCategory categories = 1;
+}
+
+message UpdateRoomCategoryRequest {
+  int64  id   = 1;
+  string name = 2;
+}
+
+message DeleteRoomCategoryRequest {
+  int64 id = 1;
+}

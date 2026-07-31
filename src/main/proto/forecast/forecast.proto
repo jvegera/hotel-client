@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package forecast.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.forecast.grpc";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service ForecastService {
+  rpc CreateNewPrediction (google.protobuf.Empty) returns (ForecastSnapshot);
+  rpc GetLatestPrediction (google.protobuf.Empty) returns (ForecastSnapshot);
+}
+
+message ForecastSnapshot {
+  int64 id = 1;
+  repeated RoomTypeForecast room_type_forecasts = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message RoomTypeForecast {
+  int64 room_type_id = 1;
+  repeated DailyMultiplier daily_multipliers = 2;
+}
+
+message DailyMultiplier {
+  string date = 1;
+  double multiplier = 2;
+}

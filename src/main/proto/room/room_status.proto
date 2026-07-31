@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package room.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.room.v1";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service RoomStatusService {
+  rpc CreateRoomStatus(CreateRoomStatusRequest) returns (RoomStatus);
+  rpc GetRoomStatus(GetRoomStatusRequest)       returns (RoomStatus);
+  rpc ListRoomStatuses(ListRoomStatusesRequest) returns (ListRoomStatusesResponse);
+  rpc UpdateRoomStatus(UpdateRoomStatusRequest) returns (RoomStatus);
+  rpc DeleteRoomStatus(DeleteRoomStatusRequest) returns (google.protobuf.Empty);
+}
+
+message RoomStatus {
+  int64                     id         = 1;
+  string                    name       = 2;
+  google.protobuf.Timestamp created_at = 3;
+  google.protobuf.Timestamp updated_at = 4;
+}
+
+message CreateRoomStatusRequest {
+  string name = 1;
+}
+
+message GetRoomStatusRequest {
+  int64 id = 1;
+}
+
+message ListRoomStatusesRequest {}
+
+message ListRoomStatusesResponse {
+  repeated RoomStatus statuses = 1;
+}
+
+message UpdateRoomStatusRequest {
+  int64  id   = 1;
+  string name = 2;
+}
+
+message DeleteRoomStatusRequest {
+  int64 id = 1;
+}

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package user.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.user.v1";
+
+import "google/protobuf/empty.proto";
+
+service AuthService {
+  rpc Register(RegisterRequest)   returns (RegisterResponse);
+  rpc Login(LoginRequest)         returns (TokenResponse);
+  rpc Refresh(RefreshRequest)     returns (TokenResponse);
+  rpc Logout(LogoutRequest)       returns (google.protobuf.Empty);
+}
+
+message RegisterRequest {
+  string username   = 1;
+  string password   = 2;
+  string first_name = 3;
+  string last_name  = 4;
+}
+
+message RegisterResponse {
+  int64 user_id = 1;
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message TokenResponse {
+  string access_token  = 1;
+  string refresh_token = 2;
+}
+
+message RefreshRequest {
+  string refresh_token = 1;
+}
+
+message LogoutRequest {
+  string refresh_token = 1;
+}

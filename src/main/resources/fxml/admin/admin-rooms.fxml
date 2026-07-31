@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.admin.AdminRoomsController"
+      spacing="12" styleClass="page-root">
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Управление комнатами" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="progress" prefWidth="20" prefHeight="20" managed="false" visible="false"/>
+        <Button text="+ Создать комнату" onAction="#onCreateRoom" styleClass="primary-button"/>
+    </HBox>
+
+    <TableView fx:id="roomsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="numberColumn" text="№" prefWidth="70"/>
+            <TableColumn fx:id="categoryColumn" text="Категория" prefWidth="140"/>
+            <TableColumn fx:id="sleepingColumn" text="Мест" prefWidth="70"/>
+            <TableColumn fx:id="priceColumn" text="Базовая цена" prefWidth="100"/>
+            <TableColumn fx:id="statusColumn" text="Статус" prefWidth="100"/>
+            <TableColumn fx:id="actionsColumn" text="" prefWidth="170" sortable="false" resizable="false"/>
+        </columns>
+    </TableView>
+</VBox>

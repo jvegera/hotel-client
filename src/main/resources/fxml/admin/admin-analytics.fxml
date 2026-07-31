@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.admin.AdminAnalyticsController"
+      spacing="12" styleClass="page-root">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Аналитика" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="progress" prefWidth="20" prefHeight="20"
+                           managed="false" visible="false"/>
+        <Button fx:id="loadButton" text="Обновить" onAction="#onLoad"
+                styleClass="primary-button"/>
+        <Button fx:id="createButton" text="Запустить расчёт" onAction="#onCreate"
+                styleClass="primary-button"/>
+    </HBox>
+
+    <!-- Snapshot info line -->
+    <Label fx:id="snapshotInfo" styleClass="muted-label"/>
+
+    <!-- Room type selector -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Тип номера:"/>
+        <ComboBox fx:id="roomTypeSelector" prefWidth="280"/>
+    </HBox>
+
+    <!-- Occupancy card -->
+    <HBox spacing="14" alignment="CENTER_LEFT" styleClass="analytics-card">
+        <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+        <VBox spacing="4">
+            <Label text="Средняя загрузка" styleClass="block-title"/>
+            <Label fx:id="occupancyValue" text="—" styleClass="analytics-big-value"/>
+        </VBox>
+    </HBox>
+
+    <!-- No data fallback -->
+    <Label fx:id="noDataLabel" text="Данные аналитики ещё не рассчитаны."
+           styleClass="muted-label" managed="false" visible="false"
+           wrapText="true"/>
+
+    <!-- Charts are added dynamically by controller -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-background: transparent;">
+        <VBox fx:id="chartsContainer" spacing="16">
+            <padding><Insets top="4" right="0" bottom="12" left="0"/></padding>
+        </VBox>
+    </ScrollPane>
+</VBox>

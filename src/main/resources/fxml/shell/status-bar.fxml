@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.shell.StatusBarController"
+      alignment="CENTER_LEFT" spacing="10" styleClass="status-bar">
+    <padding>
+        <Insets top="4" right="12" bottom="4" left="12"/>
+    </padding>
+
+    <Label fx:id="connectionLabel" text="Connected" styleClass="status-connected"/>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <Label fx:id="timeLabel"/>
+</HBox>

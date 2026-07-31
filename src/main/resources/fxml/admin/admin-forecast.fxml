@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.admin.AdminForecastController"
+      spacing="12" styleClass="page-root">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Прогнозирование" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="progress" prefWidth="20" prefHeight="20"
+                           managed="false" visible="false"/>
+        <Button fx:id="loadButton" text="Обновить" onAction="#onLoad"
+                styleClass="primary-button"/>
+        <Button fx:id="createButton" text="Запустить расчёт" onAction="#onCreate"
+                styleClass="primary-button"/>
+    </HBox>
+
+    <!-- Snapshot info -->
+    <Label fx:id="snapshotInfo" styleClass="muted-label"/>
+
+    <!-- Filters -->
+    <HBox spacing="16" alignment="CENTER_LEFT" styleClass="forecast-filter-bar">
+        <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+
+        <!-- Room type checkboxes -->
+        <VBox spacing="4" minWidth="200">
+            <Label text="Типы номеров:" styleClass="block-title"/>
+            <VBox fx:id="roomTypeCheckboxes" spacing="4"/>
+        </VBox>
+
+        <Separator orientation="VERTICAL"/>
+
+        <!-- Date range -->
+        <VBox spacing="6">
+            <Label text="Период:" styleClass="block-title"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <DatePicker fx:id="dateFromPicker" prefWidth="140"/>
+                <Label text="—"/>
+                <DatePicker fx:id="dateToPicker" prefWidth="140"/>
+            </HBox>
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Button fx:id="preset1m" text="1 мес." onAction="#onPreset1m"
+                        styleClass="preset-button"/>
+                <Button fx:id="preset3m" text="3 мес." onAction="#onPreset3m"
+                        styleClass="preset-button"/>
+                <Button fx:id="preset6m" text="6 мес." onAction="#onPreset6m"
+                        styleClass="preset-button"/>
+                <Button fx:id="presetAll" text="Весь период" onAction="#onPresetAll"
+                        styleClass="preset-button"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- No data fallback -->
+    <Label fx:id="noDataLabel" text="Данные прогноза ещё не рассчитаны."
+           styleClass="muted-label" managed="false" visible="false"
+           wrapText="true"/>
+
+    <!-- Chart -->
+    <LineChart fx:id="forecastChart" VBox.vgrow="ALWAYS"
+               animated="false" createSymbols="false">
+        <xAxis><CategoryAxis fx:id="chartXAxis" label="Дата"/></xAxis>
+        <yAxis><NumberAxis fx:id="chartYAxis" label="Множитель" autoRanging="true"/></yAxis>
+    </LineChart>
+</VBox>

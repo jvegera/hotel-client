@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.hotel.gui.controller.auth.RegisterController"
+           styleClass="auth-pane">
+    <VBox alignment="CENTER" spacing="12" maxWidth="340" styleClass="auth-card">
+        <padding>
+            <Insets top="24" right="30" bottom="24" left="30"/>
+        </padding>
+
+        <Label text="Create account" styleClass="auth-title"/>
+
+        <VBox spacing="4">
+            <Label text="Username"/>
+            <TextField fx:id="usernameField" promptText="Choose a username"/>
+            <Label fx:id="usernameError" styleClass="field-error" wrapText="true"
+                   managed="false" visible="false"/>
+        </VBox>
+
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="First name"/>
+                <TextField fx:id="firstNameField"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Last name"/>
+                <TextField fx:id="lastNameField"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="4">
+            <Label text="Password"/>
+            <PasswordField fx:id="passwordField" promptText="At least 6 characters"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Confirm password"/>
+            <PasswordField fx:id="confirmPasswordField"/>
+            <Label fx:id="passwordError" styleClass="field-error" wrapText="true"
+                   managed="false" visible="false"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+
+        <HBox alignment="CENTER" spacing="10">
+            <Button fx:id="registerButton" text="Create account" defaultButton="true"
+                    onAction="#onRegister" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="progress" prefWidth="24" prefHeight="24"
+                               managed="false" visible="false"/>
+        </HBox>
+
+        <Region VBox.vgrow="NEVER" minHeight="2"/>
+
+        <HBox alignment="CENTER" spacing="4">
+            <Label text="Already have an account?"/>
+            <Hyperlink text="Sign in" onAction="#onBackToLogin"/>
+        </HBox>
+    </VBox>
+</StackPane>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.shell.SideMenuController"
+      spacing="4" styleClass="side-menu" prefWidth="200">
+    <padding>
+        <Insets top="12" right="8" bottom="12" left="8"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="navGroup"/>
+    </fx:define>
+
+    <ToggleButton fx:id="roomsButton" text="Номера" toggleGroup="$navGroup"
+                  onAction="#onRooms" maxWidth="Infinity" styleClass="nav-button"/>
+    <ToggleButton fx:id="myBookingsButton" text="Мои бронирования" toggleGroup="$navGroup"
+                  onAction="#onMyBookings" maxWidth="Infinity" styleClass="nav-button"/>
+
+    <!-- Admin section -->
+    <Separator fx:id="adminSeparator" managed="false" visible="false"/>
+    <Label fx:id="adminLabel" text="Администрирование" styleClass="nav-section-label"
+           managed="false" visible="false"/>
+    <ToggleButton fx:id="adminBookingsButton" text="Все бронирования" toggleGroup="$navGroup"
+                  onAction="#onAdminBookings" maxWidth="Infinity" styleClass="nav-button"
+                  managed="false" visible="false"/>
+    <ToggleButton fx:id="adminRoomsButton" text="Комнаты" toggleGroup="$navGroup"
+                  onAction="#onAdminRooms" maxWidth="Infinity" styleClass="nav-button"
+                  managed="false" visible="false"/>
+    <ToggleButton fx:id="adminMultipliersButton" text="Коэффициенты цен" toggleGroup="$navGroup"
+                  onAction="#onAdminMultipliers" maxWidth="Infinity" styleClass="nav-button"
+                  managed="false" visible="false"/>
+    <ToggleButton fx:id="adminUsersButton" text="Пользователи" toggleGroup="$navGroup"
+                  onAction="#onAdminUsers" maxWidth="Infinity" styleClass="nav-button"
+                  managed="false" visible="false"/>
+    <ToggleButton fx:id="adminAnalyticsButton" text="Аналитика" toggleGroup="$navGroup"
+                  onAction="#onAdminAnalytics" maxWidth="Infinity" styleClass="nav-button"
+                  managed="false" visible="false"/>
+    <ToggleButton fx:id="adminForecastButton" text="Прогнозирование" toggleGroup="$navGroup"
+                  onAction="#onAdminForecast" maxWidth="Infinity" styleClass="nav-button"
+                  managed="false" visible="false"/>
+</VBox>

@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package analytics.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.analytics.grpc";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service AnalyticsService {
+  rpc CreateNewSnapshot (google.protobuf.Empty) returns (AnalyticsSnapshot);
+  rpc GetLatestSnapshot (google.protobuf.Empty) returns (AnalyticsSnapshot);
+}
+
+message AnalyticsSnapshot {
+  int64 id = 1;
+  repeated RoomTypeMetrics room_type_metrics = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message RoomTypeMetrics {
+  int64 room_type_id = 1;
+  double average_daily_occupancy = 2;
+  repeated double monthly_coefficients = 3;
+  repeated double day_of_week_coefficients = 4;
+  repeated double booking_pace_fill_rates = 5;
+}

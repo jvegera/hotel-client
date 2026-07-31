@@ -1,0 +1,242 @@
+/* === Auth (без изменений) === */
+.auth-pane { -fx-background-color: #f5f6f8; }
+.auth-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+}
+.auth-title { -fx-font-size: 22px; -fx-font-weight: bold; }
+.error-label { -fx-text-fill: #c62828; -fx-font-size: 12px; }
+.field-error { -fx-text-fill: #c62828; -fx-font-size: 11px; }
+
+/* === Dashboard === */
+.dashboard-root {
+    -fx-background-color: white;
+}
+
+.top-bar {
+    -fx-background-color: #2c3e50;
+}
+.top-bar .app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.top-bar .user-label {
+    -fx-text-fill: #ecf0f1;
+}
+.top-bar .logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.top-bar .logout-button:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+}
+
+.side-menu {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: transparent #e0e0e0 transparent transparent;
+    -fx-border-width: 1;
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 12;
+    -fx-background-radius: 4;
+    -fx-font-size: 13px;
+}
+.nav-button:hover {
+    -fx-background-color: rgba(0,0,0,0.05);
+}
+.nav-button:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.content-area {
+    -fx-background-color: #fafbfc;
+    -fx-padding: 20;
+}
+
+.status-bar {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #e0e0e0 transparent transparent transparent;
+    -fx-border-width: 1;
+    -fx-font-size: 11px;
+}
+.status-connected { -fx-text-fill: #27ae60; }
+.status-connecting { -fx-text-fill: #f39c12; }
+.status-error { -fx-text-fill: #c62828; }
+.status-idle { -fx-text-fill: #7f8c8d; }
+
+/* === Pages === */
+.page-root { -fx-padding: 0; }
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+.muted-label { -fx-text-fill: #7f8c8d; -fx-font-size: 12px; }
+.block-title { -fx-font-weight: bold; -fx-text-fill: #34495e; }
+
+/* Filter / pagination bars */
+.filter-bar, .pagination-bar {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 6;
+}
+
+/* Buttons */
+.primary-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+}
+.primary-button:hover { -fx-background-color: #2980b9; }
+.primary-button:disabled { -fx-opacity: 0.5; }
+
+.danger-button {
+    -fx-background-color: #c62828;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+}
+.danger-button:hover { -fx-background-color: #b71c1c; }
+
+.table-action-button {
+    -fx-font-size: 11px;
+    -fx-padding: 2 10;
+}
+
+/* Booking Creation */
+.booking-room-card, .booking-form-block, .booking-total-bar {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 6;
+}
+.booking-room-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+.total-amount {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #27ae60;
+}
+
+/* === Admin side-menu section === */
+.nav-section-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7f8c8d;
+    -fx-padding: 8 4 2 4;
+    -fx-text-transform: uppercase;
+}
+
+/* === Analytics === */
+.analytics-card {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 6;
+}
+.analytics-big-value {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2980b9;
+}
+
+/* === Forecast === */
+.forecast-filter-bar {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 6;
+}
+.preset-button {
+    -fx-background-color: #ecf0f1;
+    -fx-text-fill: #2c3e50;
+    -fx-background-radius: 4;
+    -fx-font-size: 11px;
+    -fx-padding: 4 10;
+}
+.preset-button:hover {
+    -fx-background-color: #d5dbdb;
+}
+.preset-button:pressed {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* === Fix: видимость текста на странице аналитики === */
+.page-root {
+    -fx-padding: 0;
+    -fx-text-fill: #2c3e50;
+}
+
+.page-root .label {
+    -fx-text-fill: #2c3e50;
+}
+
+.axis-label {
+    -fx-text-fill: #2c3e50;
+}
+
+.axis .tick-label {
+    -fx-text-fill: #2c3e50;
+}
+
+.chart {
+    -fx-background-color: transparent;
+}
+.chart-plot-background {
+    -fx-background-color: #fafbfc;
+}
+.chart-title {
+    -fx-fill: #2c3e50;
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.chart-legend {
+    -fx-background-color: transparent;
+}
+.chart-legend-item-text {
+    -fx-fill: #2c3e50;
+    -fx-text-fill: #2c3e50;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #2c3e50;
+}
+
+/* Оси — подписи делений */
+.axis {
+    -fx-tick-label-fill: #2c3e50;
+}
+
+/* Заголовок оси */
+.axis-label {
+    -fx-fill: #2c3e50;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Линия оси */
+.axis .axis-line {
+    -fx-stroke: #7f8c8d;
+}
+
+/* Штрихи делений */
+.axis .axis-tick-mark {
+    -fx-stroke: #7f8c8d;
+}
+.axis .axis-minor-tick-mark {
+    -fx-stroke: #bdc3c7;
+}

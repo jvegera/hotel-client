@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.admin.AdminMultipliersController"
+      spacing="12" styleClass="page-root">
+
+    <Label text="Ценовые коэффициенты" styleClass="page-title"/>
+
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="filter-bar">
+        <padding><Insets top="8" right="10" bottom="8" left="10"/></padding>
+
+        <Label text="Тип номера:"/>
+        <ComboBox fx:id="roomTypeFilter" prefWidth="280"/>
+
+        <Label text="С:"/>
+        <DatePicker fx:id="dateFromPicker" prefWidth="140"/>
+        <Label text="По:"/>
+        <DatePicker fx:id="dateToPicker" prefWidth="140"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <ProgressIndicator fx:id="progress" prefWidth="20" prefHeight="20"
+                           managed="false" visible="false"/>
+        <Button text="Загрузить" onAction="#onLoad" styleClass="primary-button"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <Button text="+ Установить коэффициент" onAction="#onSetMultiplier"
+                styleClass="primary-button"/>
+        <Button text="+ Массовая установка" onAction="#onBulkSetMultiplier"/>
+    </HBox>
+
+    <TableView fx:id="multipliersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="dateColumn" text="Дата" prefWidth="180"/>
+            <TableColumn fx:id="multiplierColumn" text="Коэффициент" prefWidth="140"/>
+            <TableColumn fx:id="actionsColumn" text="" prefWidth="120" sortable="false"
+                         resizable="false"/>
+        </columns>
+    </TableView>
+</VBox>

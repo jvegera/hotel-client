@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.gui.controller.booking.MyBookingsController"
+      spacing="12" styleClass="page-root">
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Мои бронирования" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="progress" prefWidth="20" prefHeight="20"
+                           managed="false" visible="false"/>
+        <Button fx:id="refreshButton" text="Обновить"/>
+    </HBox>
+
+    <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="roomColumn" text="Номер" prefWidth="120"/>
+            <TableColumn fx:id="checkInColumn" text="Заезд" prefWidth="140"/>
+            <TableColumn fx:id="checkOutColumn" text="Выезд" prefWidth="140"/>
+            <TableColumn fx:id="statusColumn" text="Статус" prefWidth="120"/>
+            <TableColumn fx:id="actionsColumn" text="" prefWidth="130" sortable="false"
+                         resizable="false"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER" spacing="12" styleClass="pagination-bar">
+        <padding>
+            <Insets top="4" right="0" bottom="4" left="0"/>
+        </padding>
+
+        <Label fx:id="totalLabel" text="Всего: 0" styleClass="muted-label"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="prevPageButton" text="◀"/>
+        <Label fx:id="pageLabel" text="Страница 1 из 1"/>
+        <Button fx:id="nextPageButton" text="▶"/>
+    </HBox>
+</VBox>

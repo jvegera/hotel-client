@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package booking.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hotel.booking.v1";
+option java_outer_classname = "BookingProto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+
+service BookingService {
+  rpc CreateBooking(CreateBookingRequest)   returns (BookingResponse);
+  rpc GetBooking(GetBookingRequest)         returns (BookingResponse);
+  rpc ListBookings(ListBookingsRequest)     returns (ListBookingsResponse);
+  rpc ConfirmBooking(ConfirmBookingRequest) returns (BookingResponse);
+  rpc CancelBooking(CancelBookingRequest)   returns (BookingResponse);
+  rpc CompleteBooking(CompleteBookingRequest) returns (BookingResponse);
+  rpc DeleteBooking(DeleteBookingRequest)   returns (google.protobuf.Empty);
+}
+
+message BookingResponse {
+  int64                     id         = 1;
+  int64                     room_id    = 2;
+  int64                     user_id    = 3;
+  string                    status     = 4;
+  string                    check_in   = 5;
+  string                    check_out  = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message CreateBookingRequest {
+  int64  room_id   = 1;
+  int64  user_id   = 2;
+  string check_in  = 3;
+  string check_out = 4;
+}
+
+message GetBookingRequest {
+  int64 id = 1;
+}
+
+message ListBookingsRequest {
+  optional int64 room_id = 1;
+  optional int64 user_id = 2;
+}
+
+message ListBookingsResponse {
+  repeated BookingResponse bookings = 1;
+}
+
+message ConfirmBookingRequest {
+  int64 id = 1;
+}
+
+message CancelBookingRequest {
+  int64 id = 1;
+}
+
+message CompleteBookingRequest {
+  int64 id = 1;
+}
+
+message DeleteBookingRequest {
+  int64 id = 1;
+}
